@@ -22,13 +22,13 @@ ARG DEBIAN_FRONTEND="noninteractive"
 RUN apt update && \
     apt install -y --no-install-recommends --no-install-suggests \
         gnupg && \
-    curl -fsSL "https://repo.jellyfin.org/ubuntu/jellyfin_team.gpg.key" | apt-key add - && \
-    echo "deb [arch=arm64] https://repo.jellyfin.org/ubuntu noble main" | tee /etc/apt/sources.list.d/jellyfin.list && \
+    curl -fsSL "https://repo.jellyfin.org/ubuntu/jellyfin_team.gpg.key" | gpg --dearmor -o /etc/apt/keyrings/jellyfin_team.gpg && \
+    echo "deb [arch=arm64 signed-by=/etc/apt/keyrings/jellyfin_team.gpg] https://repo.jellyfin.org/ubuntu resolute main" | tee /etc/apt/sources.list.d/jellyfin.list && \
     apt update && \
     apt install -y --no-install-recommends --no-install-suggests \
         libvips-tools \
         python3-pip \
-        jellyfin-ffmpeg7 && \
+        jellyfin-ffmpeg8 && \
     pip3 install --break-system-packages --no-cache-dir --upgrade \
         bs4 \
         cloudscraper \
